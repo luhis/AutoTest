@@ -5778,10 +5778,10 @@ postcss@^8.5.34:
     picocolors "^1.1.1"
     source-map-js "^1.2.4"
 
-preact-render-to-string@6.8.3:
-  version "6.8.3"
-  resolved "https://registry.yarnpkg.com/preact-render-to-string/-/preact-render-to-string-6.8.3.tgz#7ce983a792e19d8386a47868fe01661cf972b0ac"
-  integrity sha512-yg04edGH7f5yfBUV4uyL2brzPB3e26AimLO5WNfUtwoCv8LBJ7Z+dElG8P5v+o8UqMUM6kZhnn4I/HEXNyP0ZQ==
+preact-render-to-string@6.8.4:
+  version "6.8.4"
+  resolved "https://registry.yarnpkg.com/preact-render-to-string/-/preact-render-to-string-6.8.4.tgz#61e2e158247ebef0bb1f8c0b8017c3658e0a1787"
+  integrity sha512-OsrJuD6MuGhgmrwdqjPU4iJaCLcgLLz9XUBVZmrjzqTgdLZ1dzlCOue+i2L4Tv9gSSw9rhTff5Zgu5lTfP4iZA==
 
 preact-router@4.1.2:
   version "4.1.2"
