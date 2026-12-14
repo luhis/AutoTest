@@ -2302,7 +2302,7 @@
     tinyglobby "^0.2.15"
     ts-api-utils "^2.5.0"
 
-"@typescript-eslint/utils@8.75.0", "@typescript-eslint/utils@^8.26.0":
+"@typescript-eslint/utils@8.75.0", "@typescript-eslint/utils@^8.0.0", "@typescript-eslint/utils@^8.26.0":
   version "8.75.0"
   resolved "https://registry.yarnpkg.com/@typescript-eslint/utils/-/utils-8.75.0.tgz#32d00dcea90d5ca6929916e4752169e543f3f04b"
   integrity sha512-VEYPv7w9qaqhXWmrueSMdKvlMUyPKYzXuIaJNQsns/l/fcS/2mZ3RmL1RyW9fnO3Q+odgu7SF/Qv1idQigaAlQ==
@@ -3609,6 +3609,13 @@ eslint-plugin-functional@^10.0.0:
     is-immutable-type "^5.0.1"
     ts-api-utils "^2.0.1"
     ts-declaration-location "^1.0.6"
+
+eslint-plugin-jest@29.17.5:
+  version "29.17.5"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-jest/-/eslint-plugin-jest-29.17.5.tgz#1da93cc7b0954805f56d1685b6d445d52aa522af"
+  integrity sha512-OLUne2sUHLATr5pCOf8JqlKFD0g17A1V8YF6UgfIzxq9ZAHgOq4kfhwHbDUxoWhNe4N1hEsLv/bbyJEzOu2H8Q==
+  dependencies:
+    "@typescript-eslint/utils" "^8.0.0"
 
 eslint-plugin-prettier@5.5.7:
   version "5.5.7"

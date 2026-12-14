@@ -5,6 +5,7 @@ import tseslint from "typescript-eslint";
 import reactPluginRaw from "eslint-plugin-react";
 import reactHooksPluginRaw from "eslint-plugin-react-hooks";
 import functional from "eslint-plugin-functional";
+import jest from "eslint-plugin-jest";
 import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import { fixupPluginRules } from "@eslint/compat";
 
@@ -16,6 +17,10 @@ const reactHooksPlugin = fixupPluginRules(reactHooksPluginRaw);
 export default tseslint.config(
   {
     ignores: ["build/**", "src/integrationTests/**"],
+  },
+  {
+    ...jest.configs["flat/recommended"],
+    files: ["**/*.test.{js,jsx,ts,tsx}"],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
