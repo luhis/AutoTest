@@ -6,7 +6,7 @@ import type { Club, Event } from "../../types/models";
 
 interface Props {
   readonly club: Club | undefined;
-  readonly event?: Event;
+  readonly event: Event | undefined;
   readonly test?: number;
 }
 

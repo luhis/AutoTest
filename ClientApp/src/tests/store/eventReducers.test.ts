@@ -71,7 +71,7 @@ describe("Event Reducer", () => {
     });
     expect(finalState.entrants.tag).toBe("Loaded");
     expect(
-      mapOrDefault(finalState.entrants, (a) => a[0].payment, payment),
+      mapOrDefault(finalState.entrants, (a) => a[0]?.payment, payment),
     ).toBeNull();
   });
   test("Set Paid Bacs", () => {
@@ -95,7 +95,7 @@ describe("Event Reducer", () => {
       payload: { entrantId: 2, payment: payment },
     });
     expect(finalState.entrants.tag).toBe("Loaded");
-    expect(mapOrDefault(finalState.entrants, (a) => a[0].payment, null)).toBe(
+    expect(mapOrDefault(finalState.entrants, (a) => a[0]?.payment, null)).toBe(
       payment,
     );
   });

@@ -15,9 +15,11 @@ import {
 
 const { Field, Input, Select, Label } = Form;
 
-const paymentMethods = Object.keys(PaymentMethod)
-  .map((a) => Number.parseInt(a))
-  .filter((key) => !isNaN(key));
+const paymentMethods = Object.entries(PaymentMethod).flatMap(([key, label]) =>
+  Number.isInteger(Number(key)) && typeof label === "string"
+    ? [{ key: Number(key), label }]
+    : [],
+);
 
 const Pay: FunctionComponent<{
   readonly entrant: PublicEntrant;
@@ -58,9 +60,9 @@ const Pay: FunctionComponent<{
           <option disabled value={Number.NaN}>
             - Please Select -
           </option>
-          {paymentMethods.map((key) => (
+          {paymentMethods.map(({ key, label }) => (
             <option key={key} value={key}>
-              {startCase(PaymentMethod[key])}
+              {startCase(label)}
             </option>
           ))}
         </Select>

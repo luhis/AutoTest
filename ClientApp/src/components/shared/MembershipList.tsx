@@ -41,7 +41,7 @@ const MembershipList: FunctionComponent<Props> = ({
           <Level.Item align="left">{a.membershipNumber}</Level.Item>
           <Level.Item
             align="left"
-            textColor={a.expiry < currentTime ? "danger" : undefined}
+            {...(a.expiry < currentTime ? { textColor: "danger" } : {})}
           >
             {a.expiry.toLocaleDateString()}
           </Level.Item>

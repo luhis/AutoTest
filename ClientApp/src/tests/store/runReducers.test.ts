@@ -48,6 +48,6 @@ describe("Run Reducer", () => {
       type: "UPDATE_TEST_RUN_STATE",
       payload: { testRunId: 2, state: TestRunUploadState.Uploaded },
     });
-    expect(finalState.testRuns[0].state).toBe(TestRunUploadState.Uploaded);
+    expect(finalState.testRuns[0]?.state).toBe(TestRunUploadState.Uploaded);
   });
 });

@@ -25,14 +25,20 @@ interface Props {
   readonly setField: (k: Partial<EditingEvent>) => void;
 }
 
-const getFileLength = (data: string | null) =>
-  data ? atob(data.split("base64,")[1]).length : 0;
-const eventTypes = Object.keys(EventType)
-  .map((a) => Number.parseInt(a))
-  .filter((key) => !isNaN(key));
-const timingSystems = Object.keys(TimingSystem)
-  .map((a) => Number.parseInt(a))
-  .filter((key) => !isNaN(key));
+const getFileLength = (data: string | null) => {
+  const encoded = data?.split("base64,")[1];
+  return encoded === undefined ? undefined : atob(encoded).length;
+};
+const eventTypes = Object.entries(EventType).flatMap(([key, label]) =>
+  Number.isInteger(Number(key)) && typeof label === "string"
+    ? [{ key: Number(key), label }]
+    : [],
+);
+const timingSystems = Object.entries(TimingSystem).flatMap(([key, label]) =>
+  Number.isInteger(Number(key)) && typeof label === "string"
+    ? [{ key: Number(key), label }]
+    : [],
+);
 
 const ModalX: FunctionComponent<Props> = ({
   event,
@@ -43,6 +49,8 @@ const ModalX: FunctionComponent<Props> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const formSave = addPreventDefault(save, setSaving);
+  const regulationsLength = getFileLength(event.regulations);
+  const mapsLength = getFileLength(event.maps);
   return (
     <Modal show={true} showClose={false}>
       <Modal.Card renderAs="form" onSubmit={formSave}>
@@ -62,7 +70,7 @@ const ModalX: FunctionComponent<Props> = ({
           </Field>
           <Field>
             <Label>Event Type</Label>
-            {eventTypes.map((key) => (
+            {eventTypes.map(({ key, label }) => (
               <Control key={key}>
                 <Checkbox
                   checked={event.eventTypes.includes(key)}
@@ -72,7 +80,7 @@ const ModalX: FunctionComponent<Props> = ({
                     });
                   }}
                 >
-                  {startCase(EventType[key])}
+                  {startCase(label)}
                 </Checkbox>
               </Control>
             ))}
@@ -133,9 +141,9 @@ const ModalX: FunctionComponent<Props> = ({
               <option disabled value={undefined}>
                 - Please Select -
               </option>
-              {timingSystems.map((a) => (
-                <option value={a} key={a}>
-                  {startCase(TimingSystem[a])}
+              {timingSystems.map(({ key, label }) => (
+                <option value={key} key={key}>
+                  {startCase(label)}
                 </option>
               ))}
             </Select>
@@ -215,9 +223,10 @@ const ModalX: FunctionComponent<Props> = ({
               required={event.isNew}
               type="file"
               onChange={async (e: OnChange): Promise<void> => {
+                const file = e.target.files?.[0];
                 setField({
-                  regulations: e.target.files
-                    ? await PromiseFileReader.readAsDataURL(e.target.files[0])
+                  regulations: file
+                    ? await PromiseFileReader.readAsDataURL(file)
                     : null,
                 });
               }}
@@ -225,7 +234,9 @@ const ModalX: FunctionComponent<Props> = ({
             />
             <Help>
               {!isNil(event.regulations)
-                ? `Present: ${prettyBytes(getFileLength(event.regulations))}`
+                ? regulationsLength === undefined
+                  ? "Invalid file data"
+                  : `Present: ${prettyBytes(regulationsLength)}`
                 : "Missing"}
             </Help>
           </Field>
@@ -235,9 +246,10 @@ const ModalX: FunctionComponent<Props> = ({
               required={event.isNew}
               type="file"
               onChange={async (e: OnChange): Promise<void> => {
+                const file = e.target.files?.[0];
                 setField({
-                  maps: e.target.files
-                    ? await PromiseFileReader.readAsDataURL(e.target.files[0])
+                  maps: file
+                    ? await PromiseFileReader.readAsDataURL(file)
                     : null,
                 });
               }}
@@ -245,7 +257,9 @@ const ModalX: FunctionComponent<Props> = ({
             />
             <Help>
               {!isNil(event.maps)
-                ? `Present: ${prettyBytes(getFileLength(event.maps))}`
+                ? mapsLength === undefined
+                  ? "Invalid file data"
+                  : `Present: ${prettyBytes(mapsLength)}`
                 : "Missing"}
             </Help>
           </Field>
