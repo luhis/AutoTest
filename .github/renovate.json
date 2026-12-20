@@ -9,7 +9,31 @@
     "workarounds:all"
   ],
   "labels": ["dependencies"],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "separateMajorMinor": true,
+  "rangeStrategy": "bump",
   "packageRules": [
+    {
+      "description": "Require a release cooldown before general updates",
+      "matchUpdateTypes": ["patch", "minor", "major"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Group all React-related packages (Preact compat)",
+      "groupName": "React/Preact compat",
+      "matchPackageNames": [
+        "/^react-|^@types/react/"
+      ]
+    },
+    {
+      "description": "Group all Bulma packages",
+      "groupName": "Bulma",
+      "matchPackageNames": [
+        "/^bulma|^react-bulma/"
+      ]
+    },
     {
       "description": "Group all ASP.NET Core packages",
       "groupName": "ASP.NET Core",
@@ -54,10 +78,17 @@
       ]
     },
     {
+      "description": "Group Microsoft Extensions packages",
+      "groupName": "Microsoft Extensions",
+      "matchPackageNames": [
+        "/^Microsoft\\.Extensions/"
+      ]
+    },
+    {
       "description": "Group all Preact packages",
       "groupName": "Preact",
       "matchPackageNames": [
-        "/^preact/"
+        "/^@preact/|^preact/"
       ]
     },
     {
@@ -65,20 +96,6 @@
       "groupName": "Redux",
       "matchPackageNames": [
         "/^@reduxjs|^react-redux|^redux/"
-      ]
-    },
-    {
-      "description": "Group all React-related packages (Preact compat)",
-      "groupName": "React/Preact compat",
-      "matchPackageNames": [
-        "/^react-|^@types/react/"
-      ]
-    },
-    {
-      "description": "Group all Bulma packages",
-      "groupName": "Bulma",
-      "matchPackageNames": [
-        "/^bulma|^react-bulma/"
       ]
     },
     {
@@ -110,16 +127,20 @@
       ]
     },
     {
-      "description": "Group all preact related packages",
-      "groupName": "preact",
+      "description": "Group assertion and test double packages",
+      "groupName": ".NET test utilities",
       "matchPackageNames": [
-        "/^@preact/|^preact-render/"
+        "/^AwesomeAssertions/",
+        "/^ArgumentMatchers/",
+        "/^MockQueryable/",
+        "/^coverlet/"
       ]
     },
     {
       "description": "Automerge minor and patch updates for dev dependencies",
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
       "automerge": true
     },
     {
@@ -133,6 +154,10 @@
   "vulnerabilityAlerts": {
     "enabled": true,
     "labels": ["security"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on Monday"]
   },
   "schedule": ["before 6am on Monday"],
   "prConcurrentLimit": 5,
