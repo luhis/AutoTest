@@ -2075,7 +2075,7 @@
     picocolors "^1.1.1"
     redent "^3.0.0"
 
-"@testing-library/preact@^3.2.4":
+"@testing-library/preact@^3.2.6":
   version "3.2.6"
   resolved "https://registry.yarnpkg.com/@testing-library/preact/-/preact-3.2.6.tgz#31fd737fad9b01b00e85929759b5d05d9fb8117e"
   integrity sha512-qvl5x9zxY50sY3XukHT874eGK5Q7k+JzWrC1bQIN0vbiXWPfVGjHtBmT78cEQpI6NoDoN8bUbwLvOXDK5p5Fzw==
