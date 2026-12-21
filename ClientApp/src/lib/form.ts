@@ -1,8 +1,8 @@
-import type { h } from "preact";
+import type { TargetedEvent } from "preact";
 
 export const addPreventDefault =
   (save: () => Promise<void>, setSavingStatus: (saving: boolean) => void) =>
-  (e: h.JSX.TargetedEvent<HTMLFormElement>) => {
+  (e: TargetedEvent<HTMLFormElement>) => {
     const f = async () => {
       setSavingStatus(true);
       e.preventDefault();
