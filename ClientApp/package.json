@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "license": "MIT",
   "engines": {
-    "node": ">=20.20.2"
+    "node": ">=26.15.1"
   },
   "scripts": {
     "dev": "vite",
@@ -51,7 +51,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/preact": "^3.2.6",
     "@types/jest": "30.0.0",
-    "@types/node": "^26.4.1",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@^7.1.2",
     "dotenv": "18.0.10",
     "eslint": "10.17.0",
