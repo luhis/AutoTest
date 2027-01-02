@@ -1940,10 +1940,10 @@
     estree-walker "^2.0.2"
     picomatch "^4.0.4"
 
-"@s-libs/micro-dash@21.1.0":
-  version "21.1.0"
-  resolved "https://registry.yarnpkg.com/@s-libs/micro-dash/-/micro-dash-21.1.0.tgz#deac7bf2c5439580413b07900e47cb8817603fe0"
-  integrity sha512-zgIq8CCMArrHPp/r3phnRjRXawj9aUkMYuXBwALAjf058Ga+nOMZLRiNg9pgGtfSNYrS9g3R3nE08E60tyvdvQ==
+"@s-libs/micro-dash@22.0.0":
+  version "22.0.0"
+  resolved "https://registry.yarnpkg.com/@s-libs/micro-dash/-/micro-dash-22.0.0.tgz#ef91e9fa523924cd42db3b4c8aea7e649d2dd279"
+  integrity sha512-kYdvSvxPDQEOlOCiuWd6dJKQlpT/k0ZqUGUZSArIUNlSZLU+eibZgQ8wJA4L597mlnpZoWRISEN6uCVHkUgFYg==
   dependencies:
     tslib "^2.3.0"
 
