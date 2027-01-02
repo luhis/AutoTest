@@ -1,7 +1,6 @@
 import { type RenderableProps, h } from "preact";
 import classNames from "classnames";
 import { Dropdown } from "react-bulma-components";
-import type { Dispatch, StateUpdater } from "preact/hooks";
 
 import { toggleValue } from "../../lib/form";
 
@@ -9,7 +8,7 @@ interface Props<T> {
   readonly filterName: string;
   readonly options: readonly T[];
   readonly selected: readonly T[];
-  readonly setFilter: Dispatch<StateUpdater<readonly T[]>>;
+  readonly setFilter: (values: readonly T[]) => void;
 }
 
 const FilterDropdown = <T extends string | number>({
@@ -28,7 +27,10 @@ const FilterDropdown = <T extends string | number>({
       class={classNames("dropdown-item", {
         "is-active": selected.length === 0,
       })}
-      onClick={() => setFilter([])}
+      onClick={(event) => {
+        event.preventDefault();
+        setFilter([]);
+      }}
     >
       All
     </a>
@@ -40,7 +42,10 @@ const FilterDropdown = <T extends string | number>({
         class={classNames("dropdown-item", {
           "is-active": selected.includes(c),
         })}
-        onClick={() => setFilter((f) => toggleValue(f, c))}
+        onClick={(event) => {
+          event.preventDefault();
+          setFilter(toggleValue(selected, c));
+        }}
       >
         {c}
       </a>

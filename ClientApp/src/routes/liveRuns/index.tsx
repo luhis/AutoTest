@@ -4,7 +4,6 @@ import { Heading } from "react-bulma-components";
 import { useSelector } from "react-redux";
 import type { HubConnection } from "@microsoft/signalr";
 import { compact, last, sortBy, identity } from "@s-libs/micro-dash";
-import { route } from "preact-router";
 
 import type {
   Override,
@@ -19,6 +18,7 @@ import Breadcrumbs from "../../components/shared/Breadcrumbs";
 import { selectClubs } from "../../store/clubs/selectors";
 import { GetClubsIfRequired } from "../../store/clubs/actions";
 import FilterDropdown from "../../components/shared/FilterDropdown";
+import { replaceFilter } from "../../lib/replaceFilter";
 import Penalties from "../../components/shared/Penalties";
 import RouteParamsParser from "../../components/shared/RouteParamsParser";
 import { useThunkDispatch } from "../../store";
@@ -60,11 +60,6 @@ const Results: FunctionComponent<Props> = ({
     thunkDispatch(GetClubsIfRequired(getAccessToken(auth)));
     void thunkDispatch(GetEventsIfRequired());
   }, [thunkDispatch, auth]);
-  const [testFilterState, setTestFilterState] =
-    useState<readonly number[]>(testFilter);
-  useEffect(() => {
-    route(`/liveRuns/${eventId}?testFilter=${testFilterState.join(",")}`);
-  }, [testFilterState, eventId]);
   useEffect(() => {
     if (connection) {
       connection.on(NewTestRun, (newRun: TestRunFromServer) => {
@@ -74,7 +69,7 @@ const Results: FunctionComponent<Props> = ({
   }, [connection]);
 
   const filterRuns = (r: TestRunFromServer) =>
-    testFilterState.length === 0 || testFilterState.includes(r.ordinal);
+    testFilter.length === 0 || testFilter.includes(r.ordinal);
 
   const courses = currentEvent?.courses ?? [];
   const allTests = courses.map((a) => a.ordinal + 1);
@@ -88,8 +83,8 @@ const Results: FunctionComponent<Props> = ({
       <FilterDropdown
         filterName="Test"
         options={allTests}
-        selected={sortBy(testFilterState, identity)}
-        setFilter={setTestFilterState}
+        selected={sortBy(testFilter, identity)}
+        setFilter={(values) => replaceFilter("testFilter", values)}
       />
       {currentRun ? (
         <div class="box mt-4">

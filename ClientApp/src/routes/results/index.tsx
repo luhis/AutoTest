@@ -6,7 +6,6 @@ import type { HubConnection } from "@microsoft/signalr";
 import { compact, range } from "@s-libs/micro-dash";
 import { newValidDate } from "ts-date";
 import { FaBell } from "react-icons/fa";
-import { route } from "preact-router";
 import save from "save-file";
 
 import type {
@@ -37,6 +36,7 @@ import DriverNumber from "../../components/shared/DriverNumber";
 import { selectClubs } from "../../store/clubs/selectors";
 import { GetClubsIfRequired } from "../../store/clubs/actions";
 import FilterDropdown from "../../components/shared/FilterDropdown";
+import { replaceFilter } from "../../lib/replaceFilter";
 import { selectAccess, selectAccessToken } from "../../store/profile/selectors";
 import { useThunkDispatch } from "../../store";
 import {
@@ -138,11 +138,6 @@ const Results: FunctionComponent<
     }
   }, [access.editableEntrants, connection, dispatch, eventId]);
   const [showModal, setShowModal] = useState(false);
-  const [classFilterState, setClassFilter] =
-    useState<readonly string[]>(classFilter);
-  useEffect(() => {
-    route(`/results/${eventId}?classFilter=${classFilterState.join(",")}`);
-  }, [classFilterState, eventId]);
   const allClasses = mapOrDefault(results, (a) => a.map((b) => b.class), []);
   const headers = ["Class", "Number", "Name", "TotalTime"]
     .concat(
@@ -199,7 +194,7 @@ const Results: FunctionComponent<
           filterName="Class"
           options={allClasses}
           selected={classFilter}
-          setFilter={setClassFilter}
+          setFilter={(values) => replaceFilter("classFilter", values)}
         />
       </div>
       {window.Notification.permission !== "granted" ? (
