@@ -26,7 +26,7 @@
     "@microsoft/signalr-protocol-msgpack": "10.0.11",
     "@react-oauth/google": "^0.13.5",
     "@reduxjs/toolkit": "2.16.0",
-    "@s-libs/micro-dash": "21.1.0",
+    "@s-libs/micro-dash": "22.0.0",
     "@types/react": "file:./src/types/fake-empty",
     "bulma": "1.0.4",
     "bulma-toast": "2.4.4",
